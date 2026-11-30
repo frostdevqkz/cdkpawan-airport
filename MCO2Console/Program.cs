@@ -1,51 +1,25 @@
-﻿using System;
+﻿using AirportSystem;
 
-namespace MCO2ConsoleAirportPassenger
-{
-    public class MyQueue<T>
-    {
-        private readonly T[] _elements;
-        private int _front;
-        private int _rear;
-        private int _count;
+Console.WriteLine("=== MyQueue Tests ===");
 
-        public int Capacity => _elements.Length;
-        public int Count => _count;
-        public bool IsEmpty => _count == 0;
-        public bool IsFull => _count == Capacity;
+var q = new MyQueue<string>(3);
+q.Enqueue("A");
+q.Enqueue("B");
+q.Enqueue("C");
+Console.WriteLine($"Full? {q.IsFull}");          // True
+Console.WriteLine($"Dequeue: {q.Dequeue()}");    // A
+q.Enqueue("D");                                  // wraparound
+Console.WriteLine($"Dequeue: {q.Dequeue()}");    // B
+Console.WriteLine($"Dequeue: {q.Dequeue()}");    // C
+Console.WriteLine($"Dequeue: {q.Dequeue()}");    // D
+Console.WriteLine($"Empty? {q.IsEmpty}");        // True
 
-        public MyQueue(int capacity)
-        {
-            if (capacity <= 0)
-                throw new ArgumentException("Capacity must be greater than zero.", nameof(capacity));
-            _elements = new T[capacity];
-        }
+// Boundary: dequeue from empty queue
+try { q.Dequeue(); }
+catch (InvalidOperationException ex) { Console.WriteLine($"Caught: {ex.Message}"); }
 
-        public void Enqueue(T item)
-        {
-            if (IsFull)
-                throw new InvalidOperationException("Queue is full.");
-            _elements[_rear] = item;
-            _rear = (_rear + 1) % Capacity;
-            _count++;
-        }
-
-        public T Dequeue()
-        {
-            if (IsEmpty)
-                throw new InvalidOperationException("Queue is empty.");
-            T item = _elements[_front];
-            _elements[_front] = default;   // avoid holding stale references
-            _front = (_front + 1) % Capacity;
-            _count--;
-            return item;
-        }
-
-        public T Peek()
-        {
-            if (IsEmpty)
-                throw new InvalidOperationException("Queue is empty.");
-            return _elements[_front];
-        }
-    }
-}
+// Boundary: enqueue into full queue
+var small = new MyQueue<int>(1);
+small.Enqueue(1);
+try { small.Enqueue(2); }
+catch (InvalidOperationException ex) { Console.WriteLine($"Caught: {ex.Message}"); }
