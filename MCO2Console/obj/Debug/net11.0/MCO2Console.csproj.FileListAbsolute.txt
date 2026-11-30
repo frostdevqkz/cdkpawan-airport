@@ -1,0 +1,16 @@
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\bin\Debug\net11.0\MCO2Console.exe
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\bin\Debug\net11.0\MCO2Console.deps.json
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\bin\Debug\net11.0\MCO2Console.runtimeconfig.json
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\bin\Debug\net11.0\MCO2Console.runtimeconfig.dev.json
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\bin\Debug\net11.0\MCO2Console.dll
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\bin\Debug\net11.0\MCO2Console.pdb
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\MCO2Console.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\MCO2Console.AssemblyInfoInputs.cache
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\MCO2Console.AssemblyInfo.cs
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\MCO2Console.csproj.CoreCompileInputs.cache
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\MCO2Console.dll
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\refint\MCO2Console.dll
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\MCO2Console.pdb
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\MCO2Console.genruntimeconfig.cache
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\ref\MCO2Console.dll
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\MCO2Cons.2F80F69D.Up2Date
