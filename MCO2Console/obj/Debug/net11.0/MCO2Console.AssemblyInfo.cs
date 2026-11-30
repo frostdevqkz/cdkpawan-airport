@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MCO2Console")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+24af38e73fedf28e2c6063bc4d23d1059a8f7447")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eb21fd992b13299475a9c92f43be9755cdff9b68")]
 [assembly: System.Reflection.AssemblyProductAttribute("MCO2Console")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MCO2Console")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
