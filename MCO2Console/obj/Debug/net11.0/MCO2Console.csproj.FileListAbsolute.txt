@@ -14,3 +14,4 @@ C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\MCO2Console.pdb
 C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\MCO2Console.genruntimeconfig.cache
 C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\ref\MCO2Console.dll
 C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\MCO2Cons.2F80F69D.Up2Date
+C:\Users\HAROLD\Documents\MCO2DSA\MCO2Console\obj\Debug\net11.0\MCO2Console.sourcelink.json
