@@ -2,7 +2,7 @@
 
 A C# console application for **Data Structures and Algorithms** (MCO 1 and MCO 2).
 It simulates an airport's ground operations using data structures built entirely from scratch, with no built-in C# collection classes inside the ADTs.
- 
+
 - **Course:** Data Structures and Algorithms
 - **Instructor:** Dion Odessy A. Padua
 - **Section:** BSIT 2C
@@ -15,11 +15,30 @@ CdKpawan Airline passengers check in, pass through security, board (with standby
 
 | ADT | Airport role | Key operations |
 |---|---|---|
-| Priority Queue | Standby boarding, ranked by loyalty tier | Insert, ExtractHighest |
+| Priority Queue | Standby boarding, ranked by loyalty tier | Enqueue(item, priority), Dequeue, Peek |
 | Queue | Security check and luggage drop line | Enqueue, Dequeue, Peek |
 | Stack | Aircraft baggage loading (LIFO) | Push, Pop, Peek |
 | Set | Passport verification (no duplicate check-ins) | Add, Contains, Union, Intersection, Difference |
 | Map | PNR code to Booking lookup | Put, Get, Remove, ContainsKey |
+
+## Implementation Details
+
+| ADT | Underlying structure | Enqueue / Push | Dequeue / Pop | Peek |
+|---|---|---|---|---|
+| MyQueue | Circular array | O(1) | O(1) | O(1) |
+| MyStack | Array | O(1) | O(1) | O(1) |
+| MyPriorityQueue | Binary max-heap in an array | O(log n) | O(log n) | O(1) |
+
+### Standby Priority Tiers
+
+| Tier | Level |
+|---|---|
+| Platinum | 3 |
+| Gold | 2 |
+| Silver | 1 |
+| Basic | 0 |
+
+A higher level boards first. Passengers in the same tier board in the order they were added (first come, first served), enforced by an insertion counter inside the heap.
 
 ## Design Rules
 
@@ -28,10 +47,23 @@ CdKpawan Airline passengers check in, pass through security, board (with standby
 - Invalid operations (empty, full, null) are handled with explicit exceptions.
 - ADTs are generic so they can be reused across the domain classes.
 
+## Console Menu
+
+| Option | Action | ADT used |
+|---|---|---|
+| 1 | Add passenger to security line | MyQueue |
+| 2 | Process next at security | MyQueue |
+| 3 | Load baggage | MyStack |
+| 4 | Unload baggage | MyStack |
+| 5 | Add standby passenger | MyPriorityQueue |
+| 6 | Board next standby passenger | MyPriorityQueue |
+| 7 | View status | All |
+| 0 | Exit | None |
+
 ## Project Structure
 
 ```
-mco1-dsa/
+cdkpawan-airport/
 ├── MCO2Console/
 │   ├── ADTs/          Custom data structures
 │   ├── Models/        Passenger, Baggage, Booking, Flight
@@ -51,7 +83,7 @@ mco1-dsa/
 
 ```bash
 git clone https://github.com/frostdevqkz/mco1-dsa.git
-cd mco1-dsa/MCO2Console
+cd cdkpawan-airport/MCO2Console
 dotnet build
 dotnet run
 ```
@@ -60,12 +92,12 @@ dotnet run
 
 - [x] Project setup
 - [x] MyQueue
-- [ ] MyStack
-- [ ] MyPriorityQueue
+- [x] MyStack
+- [x] MyPriorityQueue
 - [ ] MySet
 - [ ] MyMap
 - [ ] Domain models
-- [ ] Console menu
+- [x] Console menu (queue, stack, and priority queue operations)
 - [ ] Debugging log complete
 - [ ] Technical report (MCO 2)
 
