@@ -29,6 +29,17 @@ CdKpawan Airline passengers check in, pass through security, board (with standby
 | MyStack | Array | O(1) | O(1) | O(1) |
 | MyPriorityQueue | Binary max-heap in an array | O(log n) | O(log n) | O(1) |
 
+### MySet
+
+Backed by a private unsorted array with linear search. Duplicates are rejected, and `Union`, `Intersection`, and `Difference` return new sets without modifying the originals.
+
+| Operation | Time |
+|---|---|
+| Add | O(n) |
+| Contains | O(n) |
+| Remove | O(n) |
+| Union, Intersection, Difference | O(n * m) |
+
 ### Standby Priority Tiers
 
 | Tier | Level |
@@ -94,7 +105,7 @@ dotnet run
 - [x] MyQueue
 - [x] MyStack
 - [x] MyPriorityQueue
-- [ ] MySet
+- [x] MySet
 - [ ] MyMap
 - [ ] Domain models
 - [x] Console menu (queue, stack, and priority queue operations)
