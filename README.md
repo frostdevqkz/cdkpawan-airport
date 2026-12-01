@@ -94,7 +94,7 @@ dotnet run
 - [x] MyQueue
 - [x] MyStack
 - [x] MyPriorityQueue
-- [ ] MySet
+- [x] MySet
 - [ ] MyMap
 - [ ] Domain models
 - [x] Console menu (queue, stack, and priority queue operations)
