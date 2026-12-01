@@ -2,23 +2,36 @@ using System;
 
 namespace AirportSystem
 {
-    public class MySet<T>
+    public class MySet<T> where T : notnull
     {
-        private readonly T[] _items;
+        private class Node
+        {
+            public T Item;
+            public Node? Next;
+
+            public Node(T item, Node? next)
+            {
+                Item = item;
+                Next = next;
+            }
+        }
+
+        private readonly Node?[] _buckets;
+        private readonly int _capacity;
         private int _count;
 
-        public int Capacity => _items.Length;
+        public int Capacity => _capacity;
         public int Count => _count;
         public bool IsEmpty => _count == 0;
-        public bool IsFull => _count == Capacity;
+        public bool IsFull => _count == _capacity;
 
         public MySet(int capacity)
         {
             if (capacity <= 0)
                 throw new ArgumentException("Capacity must be greater than zero.", nameof(capacity));
 
-            _items = new T[capacity];
-            _count = 0;
+            _capacity = capacity;
+            _buckets = new Node?[capacity];
         }
 
         public bool Add(T item)
@@ -32,26 +45,48 @@ namespace AirportSystem
             if (IsFull)
                 throw new InvalidOperationException("Set is full.");
 
-            Append(item);
+            Insert(item);
             return true;
         }
 
         public bool Contains(T item)
         {
-            return IndexOf(item) >= 0;
+            if (item == null)
+                return false;
+
+            for (Node? n = _buckets[IndexFor(item)]; n != null; n = n.Next)
+            {
+                if (n.Item.Equals(item))
+                    return true;
+            }
+
+            return false;
         }
 
         public bool Remove(T item)
         {
-            int i = IndexOf(item);
-
-            if (i < 0)
+            if (item == null)
                 return false;
 
-            _count--;
-            _items[i] = _items[_count];
-            _items[_count] = default;
-            return true;
+            int index = IndexFor(item);
+            Node? previous = null;
+
+            for (Node? n = _buckets[index]; n != null; n = n.Next)
+            {
+                if (n.Item.Equals(item))
+                {
+                    if (previous == null)
+                        _buckets[index] = n.Next;
+                    else
+                        previous.Next = n.Next;
+
+                    _count--;
+                    return true;
+                }
+                previous = n;
+            }
+
+            return false;
         }
 
         public MySet<T> Union(MySet<T> other)
@@ -59,16 +94,22 @@ namespace AirportSystem
             if (other == null)
                 throw new ArgumentNullException(nameof(other));
 
-            MySet<T> result = new MySet<T>(Math.Max(1, _count + other._count));
+            int size = _count;
+            for (int b = 0; b < other._buckets.Length; b++)
+                for (Node? n = other._buckets[b]; n != null; n = n.Next)
+                    if (!Contains(n.Item))
+                        size++;
 
-            for (int i = 0; i < _count; i++)
-                result.Append(_items[i]);
+            MySet<T> result = new MySet<T>(Math.Max(1, size));
 
-            for (int i = 0; i < other._count; i++)
-            {
-                if (!Contains(other._items[i]))
-                    result.Append(other._items[i]);
-            }
+            for (int b = 0; b < _buckets.Length; b++)
+                for (Node? n = _buckets[b]; n != null; n = n.Next)
+                    result.Insert(n.Item);
+
+            for (int b = 0; b < other._buckets.Length; b++)
+                for (Node? n = other._buckets[b]; n != null; n = n.Next)
+                    if (!Contains(n.Item))
+                        result.Insert(n.Item);
 
             return result;
         }
@@ -78,15 +119,10 @@ namespace AirportSystem
             if (other == null)
                 throw new ArgumentNullException(nameof(other));
 
-            MySet<T> result = new MySet<T>(Math.Max(1, Math.Min(_count, other._count)));
+            MySet<T> small = _count <= other._count ? this : other;
+            MySet<T> large = ReferenceEquals(small, this) ? other : this;
 
-            for (int i = 0; i < _count; i++)
-            {
-                if (other.Contains(_items[i]))
-                    result.Append(_items[i]);
-            }
-
-            return result;
+            return Filter(small, large, true);
         }
 
         public MySet<T> Difference(MySet<T> other)
@@ -94,42 +130,49 @@ namespace AirportSystem
             if (other == null)
                 throw new ArgumentNullException(nameof(other));
 
-            MySet<T> result = new MySet<T>(Math.Max(1, _count));
-
-            for (int i = 0; i < _count; i++)
-            {
-                if (!other.Contains(_items[i]))
-                    result.Append(_items[i]);
-            }
-
-            return result;
+            return Filter(this, other, false);
         }
 
         public T[] ToArray()
         {
             T[] copy = new T[_count];
-            Array.Copy(_items, copy, _count);
+            int i = 0;
+
+            for (int b = 0; b < _buckets.Length; b++)
+                for (Node? n = _buckets[b]; n != null; n = n.Next)
+                    copy[i++] = n.Item;
+
             return copy;
         }
 
-        private void Append(T item)
+        private static MySet<T> Filter(MySet<T> source, MySet<T> lookup, bool keepWhenFound)
         {
-            _items[_count] = item;
+            int size = 0;
+            for (int b = 0; b < source._buckets.Length; b++)
+                for (Node? n = source._buckets[b]; n != null; n = n.Next)
+                    if (lookup.Contains(n.Item) == keepWhenFound)
+                        size++;
+
+            MySet<T> result = new MySet<T>(Math.Max(1, size));
+
+            for (int b = 0; b < source._buckets.Length; b++)
+                for (Node? n = source._buckets[b]; n != null; n = n.Next)
+                    if (lookup.Contains(n.Item) == keepWhenFound)
+                        result.Insert(n.Item);
+
+            return result;
+        }
+
+        private void Insert(T item)
+        {
+            int index = IndexFor(item);
+            _buckets[index] = new Node(item, _buckets[index]);
             _count++;
         }
 
-        private int IndexOf(T item)
+        private int IndexFor(T item)
         {
-            if (item == null)
-                return -1;
-
-            for (int i = 0; i < _count; i++)
-            {
-                if (object.Equals(_items[i], item))
-                    return i;
-            }
-
-            return -1;
+            return (item.GetHashCode() & 0x7FFFFFFF) % _buckets.Length;
         }
     }
 }
