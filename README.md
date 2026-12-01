@@ -1,7 +1,7 @@
 # CdKpawan Airline: Airport Passenger System
 
 A C# console application for **Data Structures and Algorithms** (MCO 1 and MCO 2).
-It simulates an airport's ground operations using data structures built entirely from scratch, with no built-in C# collection classes inside the ADTs.
+It simulates the ground operations of a **Kidapawan to Davao** flight using data structures built entirely from scratch, with no built-in C# collection classes inside the ADTs.
 
 - **Course:** Data Structures and Algorithms
 - **Instructor:** Dion Odessy A. Padua
@@ -9,7 +9,7 @@ It simulates an airport's ground operations using data structures built entirely
 
 ## Scenario
 
-CdKpawan Airline passengers check in, pass through security, board (with standby passengers ranked by loyalty tier), and have their baggage loaded onto the aircraft. Staff can look up any booking by its PNR code.
+CdKpawan Airline operates flight **CK101 from Kidapawan to Davao**. Staff register bookings, passengers check in (one check-in per passport), pass through security, and board. Standby passengers are ranked by loyalty tier, baggage is loaded onto the aircraft hold, and any booking can be looked up by its PNR code.
 
 ## ADT Mapping
 
@@ -18,27 +18,26 @@ CdKpawan Airline passengers check in, pass through security, board (with standby
 | Priority Queue | Standby boarding, ranked by loyalty tier | Enqueue(item, priority), Dequeue, Peek |
 | Queue | Security check and luggage drop line | Enqueue, Dequeue, Peek |
 | Stack | Aircraft baggage loading (LIFO) | Push, Pop, Peek |
-| Set | Passport verification (no duplicate check-ins) | Add, Contains, Union, Intersection, Difference |
-| Map | PNR code to Booking lookup | Put, Get, Remove, ContainsKey |
+| Set | Passport verification (no duplicate check-ins) | Add, Contains, Remove, Union, Intersection, Difference |
+| Map | PNR code to Booking lookup | Put, Get, TryGet, ContainsKey, Remove, Keys |
 
 ## Implementation Details
 
-| ADT | Underlying structure | Enqueue / Push | Dequeue / Pop | Peek |
+| ADT | Underlying structure | Insert | Remove | Peek / Lookup |
 |---|---|---|---|---|
 | MyQueue | Circular array | O(1) | O(1) | O(1) |
 | MyStack | Array | O(1) | O(1) | O(1) |
 | MyPriorityQueue | Binary max-heap in an array | O(log n) | O(log n) | O(1) |
+| MySet | Unsorted array, linear search | O(n) | O(n) | O(n) |
+| MyMap | Bucket array with linked chains | O(1) average, O(n) worst | O(1) average, O(n) worst | O(1) average, O(n) worst |
 
 ### MySet
 
-Backed by a private unsorted array with linear search. Duplicates are rejected, and `Union`, `Intersection`, and `Difference` return new sets without modifying the originals.
+Backed by a private unsorted array. Duplicates are rejected. `Union`, `Intersection`, and `Difference` return new sets without modifying the originals, each in O(n * m). `ToArray()` returns a copy so the internal array is never exposed.
 
-| Operation | Time |
-|---|---|
-| Add | O(n) |
-| Contains | O(n) |
-| Remove | O(n) |
-| Union, Intersection, Difference | O(n * m) |
+### MyMap
+
+String keys (PNR codes) are converted to a bucket index by a custom polynomial hash (`hash = hash * 31 + character`). Collisions are handled by **separate chaining**: each bucket holds a linked chain of nodes, and new entries are inserted at the head of the chain. The `Node` class is private to the map.
 
 ### Standby Priority Tiers
 
@@ -51,6 +50,18 @@ Backed by a private unsorted array with linear search. Duplicates are rejected, 
 
 A higher level boards first. Passengers in the same tier board in the order they were added (first come, first served), enforced by an insertion counter inside the heap.
 
+## Domain Models
+
+| Class | Purpose |
+|---|---|
+| `Passenger` | Name, passport number, loyalty tier |
+| `Baggage` | Tag, weight in kg, owner PNR |
+| `Flight` | Flight number, origin, destination, departure time |
+| `Booking` | PNR, passenger, flight |
+| `LoyaltyTier` | Enum: Basic, Silver, Gold, Platinum |
+
+All models are immutable (read-only properties) and validate their input in the constructor.
+
 ## Design Rules
 
 - All ADTs are written from scratch (arrays and custom nodes only).
@@ -60,15 +71,18 @@ A higher level boards first. Passengers in the same tier board in the order they
 
 ## Console Menu
 
-| Option | Action | ADT used |
+| Option | Action | ADTs used |
 |---|---|---|
-| 1 | Add passenger to security line | MyQueue |
-| 2 | Process next at security | MyQueue |
-| 3 | Load baggage | MyStack |
-| 4 | Unload baggage | MyStack |
-| 5 | Add standby passenger | MyPriorityQueue |
-| 6 | Board next standby passenger | MyPriorityQueue |
-| 7 | View status | All |
+| 1 | Register booking | MyMap, MySet |
+| 2 | Check in passenger (to security line) | MyMap, MySet, MyQueue |
+| 3 | Process next at security | MyQueue |
+| 4 | Add standby passenger | MyMap, MySet, MyPriorityQueue |
+| 5 | Board next standby passenger | MyPriorityQueue |
+| 6 | Load baggage | MyMap, MySet, MyStack |
+| 7 | Unload baggage | MyStack |
+| 8 | Look up booking by PNR | MyMap |
+| 9 | View status | All |
+| 10 | Show registered passengers not yet checked in | MySet (Difference) |
 | 0 | Exit | None |
 
 ## Project Structure
@@ -76,9 +90,19 @@ A higher level boards first. Passengers in the same tier board in the order they
 ```
 cdkpawan-airport/
 ├── MCO2Console/
-│   ├── ADTs/          Custom data structures
-│   ├── Models/        Passenger, Baggage, Booking, Flight
-│   ├── Program.cs     Console menu and entry point
+│   ├── ADTs/
+│   │   ├── MyQueue.cs
+│   │   ├── MyStack.cs
+│   │   ├── MyPriorityQueue.cs
+│   │   ├── MySet.cs
+│   │   └── MyMap.cs
+│   ├── Models/
+│   │   ├── Passenger.cs
+│   │   ├── Baggage.cs
+│   │   ├── Booking.cs
+│   │   ├── Flight.cs
+│   │   └── LoyaltyTier.cs
+│   ├── Program.cs
 │   └── MCO2Console.csproj
 ├── docs/
 │   └── DebuggingLog.md
@@ -93,7 +117,7 @@ cdkpawan-airport/
 ## How to Run
 
 ```bash
-git clone https://github.com/frostdevqkz/mco1-dsa.git
+git clone https://github.com/frostdevqkz/cdkpawan-airport.git
 cd cdkpawan-airport/MCO2Console
 dotnet build
 dotnet run
@@ -106,12 +130,14 @@ dotnet run
 - [x] MyStack
 - [x] MyPriorityQueue
 - [x] MySet
-- [ ] MyMap
-- [ ] Domain models
-- [x] Console menu (queue, stack, and priority queue operations)
+- [x] MyMap
+- [x] Domain models
+- [x] Console menu (all five ADTs integrated)
 - [ ] Debugging log complete
+- [ ] Recursive vs iterative profiling
 - [ ] Technical report (MCO 2)
+- [ ] Oral defense slides
 
 ## Documentation
 
-- [Debugging and Testing Log](docs/DebuggingLog.md)
+- [Debugging and Testing Log](MCO2Console/docs/DebuggingLog.md)
