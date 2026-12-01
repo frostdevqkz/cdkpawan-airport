@@ -5,7 +5,7 @@ namespace AirportSystem
     public class MyStack<T>
     {
         private readonly T[] _elements;
-        private int _top;   // index of the next free slot
+        private int _top;
 
         public int Capacity => _elements.Length;
         public int Count => _top;
@@ -18,7 +18,6 @@ namespace AirportSystem
                 throw new ArgumentException("Capacity must be greater than zero.", nameof(capacity));
 
             _elements = new T[capacity];
-            _top = 0;
         }
 
         public void Push(T item)
@@ -26,8 +25,7 @@ namespace AirportSystem
             if (IsFull)
                 throw new InvalidOperationException("Stack overflow: the stack is full.");
 
-            _elements[_top] = item;
-            _top++;
+            _elements[_top++] = item;
         }
 
         public T Pop()
@@ -35,9 +33,8 @@ namespace AirportSystem
             if (IsEmpty)
                 throw new InvalidOperationException("Stack underflow: the stack is empty.");
 
-            _top--;
-            T item = _elements[_top];
-            _elements[_top] = default;   // going to release all of the stacks
+            T item = _elements[--_top];
+            _elements[_top] = default!;
             return item;
         }
 

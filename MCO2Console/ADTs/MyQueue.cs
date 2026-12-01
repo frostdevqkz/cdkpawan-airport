@@ -20,9 +20,6 @@ namespace AirportSystem
                 throw new ArgumentException("Capacity must be greater than zero.", nameof(capacity));
 
             _elements = new T[capacity];
-            _front = 0;
-            _rear = 0;
-            _count = 0;
         }
 
         public void Enqueue(T item)
@@ -41,7 +38,7 @@ namespace AirportSystem
                 throw new InvalidOperationException("Queue is empty.");
 
             T item = _elements[_front];
-            _elements[_front] = default;
+            _elements[_front] = default!;
             _front = (_front + 1) % Capacity;
             _count--;
             return item;
